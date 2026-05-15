@@ -39,6 +39,7 @@
 #include <geometry_msgs/msg/twist.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
 #include <geometry_msgs/msg/vector3.hpp>
+#include <haptic_interfaces/srv/set_initial_output_pose.hpp>
 #include <sensor_msgs/msg/joy.hpp>
 
 #include "spnav.h" // NOLINT
@@ -56,6 +57,9 @@ public:
 private:
   void poll_spacenav();
 
+  void setOutputPoseCb(std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose::Request> request,
+                       std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose::Response> response);
+
   OnSetParametersCallbackHandle::SharedPtr callback_handler;
 
   rclcpp::TimerBase::SharedPtr timer_;
@@ -71,6 +75,8 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr publisher_pose;
 
   rclcpp::Publisher<sensor_msgs::msg::Joy>::SharedPtr publisher_joy;
+
+  rclcpp::Service<haptic_interfaces::srv::SetInitialOutputPose>::SharedPtr service_set_initial_output_pose;
 
   bool spacenav_is_open = false;
 

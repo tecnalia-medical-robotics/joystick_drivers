@@ -15,6 +15,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 find_package(ament_cmake REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(haptic_interfaces REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
@@ -33,6 +34,7 @@ target_include_directories(spacenav PUBLIC
 target_link_libraries(spacenav PUBLIC
   Eigen3::Eigen
   ${geometry_msgs_TARGETS}
+  ${haptic_interfaces_TARGETS}
   rclcpp::rclcpp
   ${sensor_msgs_TARGETS}
   spnav

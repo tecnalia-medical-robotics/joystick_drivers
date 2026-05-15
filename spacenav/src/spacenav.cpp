@@ -154,6 +154,11 @@ Spacenav::Spacenav(const rclcpp::NodeOptions & options)
   timer_ =
     this->create_wall_timer(1ms, std::bind(&Spacenav::poll_spacenav, this));
 
+  service_set_initial_output_pose = this->create_service<haptic_interfaces::srv::SetInitialOutputPose>(
+    "spacenav/set_output_pose",
+    [this](std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose ::Request> req,
+           std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose ::Response> res) { setOutputPoseCb(req, res); });
+
   RCLCPP_DEBUG(
     get_logger(), "full scale: %.1f", full_scale);
   RCLCPP_DEBUG(
@@ -360,6 +365,11 @@ void Spacenav::poll_spacenav()
   }
 }
 
+void Spacenav::setOutputPoseCb(std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose::Request> request,
+                               std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose::Response> response)
+{
+  tf2::fromMsg(request->initial_output_pose, output_pose);
+}
 }  // namespace spacenav
 
 RCLCPP_COMPONENTS_REGISTER_NODE(spacenav::Spacenav)

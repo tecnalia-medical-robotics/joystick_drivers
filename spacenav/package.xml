@@ -19,6 +19,7 @@
 
   <depend>eigen</depend>
   <depend>geometry_msgs</depend>
+  <depend>haptic_interfaces</depend>
   <depend>libspnav-dev</depend>
   <depend>rclcpp</depend>
   <depend>rclcpp_components</depend>
