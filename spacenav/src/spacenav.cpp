@@ -42,6 +42,8 @@
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_components/register_node_macro.hpp>
 
+#include <tf2_eigen/tf2_eigen.hpp>
+
 #include "spnav.h" // NOLINT
 
 #define SPACENAV_FULL_SCALE_PARAM_S "full_scale"
@@ -62,6 +64,24 @@ using namespace std::chrono_literals;
 
 namespace spacenav
 {
+Eigen::Matrix3d angularAddDelta(const Eigen::Matrix3d& rotation, const Eigen::Vector3d& angular_vel)
+{
+  if (angular_vel.norm() == 0.0)
+  {
+    return rotation;
+  }
+
+  const Eigen::Vector3d rotvec = rotation.inverse() * angular_vel;
+  return rotation * Eigen::AngleAxisd(rotvec.norm(), rotvec.normalized());
+}
+
+Eigen::Isometry3d poseAddDelta(const Eigen::Isometry3d& transform, const Eigen::Matrix<double, 6, 1>& twist)
+{
+  Eigen::Isometry3d T_out;
+  T_out = angularAddDelta(Eigen::Matrix3d(transform.linear()), twist.tail<3>());
+  T_out.translation() = transform.translation() + twist.head<3>();
+  return T_out;
+}
 
 Spacenav::Spacenav(const rclcpp::NodeOptions & options)
 : Node("spacenav", options)
@@ -126,6 +146,8 @@ Spacenav::Spacenav(const rclcpp::NodeOptions & options)
     publisher_twist =
       this->create_publisher<geometry_msgs::msg::Twist>("spacenav/twist", 10);
   }
+  publisher_pose =
+    this->create_publisher<geometry_msgs::msg::PoseStamped>("spacenav/pose", 10);
   publisher_joy =
     this->create_publisher<sensor_msgs::msg::Joy>("spacenav/joy", 10);
 
@@ -292,6 +314,21 @@ void Spacenav::poll_spacenav()
       auto msg_twist = std::make_unique<geometry_msgs::msg::Twist>();
       msg_twist->linear = *msg_offset;
       msg_twist->angular = *msg_rot_offset;
+
+      rclcpp::Time now = this->now();
+      if (last_twist_time.nanoseconds() != 0)
+      {
+        Eigen::Matrix<double, 6, 1> twist;
+        tf2::fromMsg(*msg_twist, twist);
+        auto new_output_pose = poseAddDelta(output_pose, twist*(now - last_twist_time).seconds());
+        geometry_msgs::msg::PoseStamped output_pose_msg;
+        output_pose_msg.header.frame_id = "spacenav_base";
+        output_pose_msg.header.stamp = msg_joystick->header.stamp;
+        output_pose_msg.pose = tf2::toMsg(new_output_pose);
+        publisher_pose->publish(output_pose_msg);
+        output_pose = new_output_pose;
+      }
+      last_twist_time = now;
 
       publisher_offset->publish(std::move(msg_offset));
       publisher_rot_offset->publish(std::move(msg_rot_offset));

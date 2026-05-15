@@ -30,9 +30,12 @@
 #ifndef SPACENAV__SPACENAV_HPP_
 #define SPACENAV__SPACENAV_HPP_
 
+#include <Eigen/Geometry>
+
 #include <vector>
 #include <rclcpp/rclcpp.hpp>
 
+#include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
 #include <geometry_msgs/msg/vector3.hpp>
@@ -65,6 +68,8 @@ private:
 
   rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr publisher_twist;
 
+  rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr publisher_pose;
+
   rclcpp::Publisher<sensor_msgs::msg::Joy>::SharedPtr publisher_joy;
 
   bool spacenav_is_open = false;
@@ -92,6 +97,9 @@ private:
 
   // We'll resize dynamically to support spacenav devices with more buttons.
   std::vector<int> joystick_buttons = {0, 0};
+
+  Eigen::Isometry3d output_pose = Eigen::Isometry3d::Identity();
+  rclcpp::Time last_twist_time;
 };
 
 }  // namespace spacenav

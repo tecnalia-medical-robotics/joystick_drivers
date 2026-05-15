@@ -13,11 +13,13 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 find_package(ament_cmake REQUIRED)
+find_package(Eigen3 REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(SPNAV REQUIRED)
+find_package(tf2_eigen REQUIRED)
 
 add_library(spacenav
   SHARED
@@ -29,10 +31,12 @@ target_include_directories(spacenav PUBLIC
   ${spnav_INCLUDE_DIR})
 
 target_link_libraries(spacenav PUBLIC
+  Eigen3::Eigen
   ${geometry_msgs_TARGETS}
   rclcpp::rclcpp
   ${sensor_msgs_TARGETS}
   spnav
+  tf2_eigen::tf2_eigen
 )
 
 target_link_libraries(spacenav PRIVATE
