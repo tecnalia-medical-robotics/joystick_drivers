@@ -13,6 +13,7 @@ endif()
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 find_package(ament_cmake REQUIRED)
+find_package(controller_manager_msgs REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(haptic_interfaces REQUIRED)
@@ -32,6 +33,7 @@ target_include_directories(spacenav PUBLIC
   ${spnav_INCLUDE_DIR})
 
 target_link_libraries(spacenav PUBLIC
+  ${controller_manager_msgs_TARGETS}
   Eigen3::Eigen
   ${geometry_msgs_TARGETS}
   ${haptic_interfaces_TARGETS}

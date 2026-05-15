@@ -35,6 +35,7 @@
 #include <vector>
 #include <rclcpp/rclcpp.hpp>
 
+#include <controller_manager_msgs/srv/switch_controller.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <geometry_msgs/msg/twist.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
@@ -77,6 +78,8 @@ private:
   rclcpp::Publisher<sensor_msgs::msg::Joy>::SharedPtr publisher_joy;
 
   rclcpp::Service<haptic_interfaces::srv::SetInitialOutputPose>::SharedPtr service_set_initial_output_pose;
+
+  rclcpp::Service<controller_manager_msgs::srv::SwitchController>::SharedPtr service_switch_controller;
 
   bool spacenav_is_open = false;
 

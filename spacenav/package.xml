@@ -17,6 +17,7 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <depend>controller_manager_msgs</depend>
   <depend>eigen</depend>
   <depend>geometry_msgs</depend>
   <depend>haptic_interfaces</depend>

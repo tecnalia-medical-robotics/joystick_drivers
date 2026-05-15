@@ -159,6 +159,11 @@ Spacenav::Spacenav(const rclcpp::NodeOptions & options)
     [this](std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose ::Request> req,
            std::shared_ptr<haptic_interfaces::srv::SetInitialOutputPose ::Response> res) { setOutputPoseCb(req, res); });
 
+  service_switch_controller = this->create_service<controller_manager_msgs::srv::SwitchController>(
+    "spacenav/switch_controller",
+    [](std::shared_ptr<controller_manager_msgs::srv::SwitchController ::Request>,
+       std::shared_ptr<controller_manager_msgs::srv::SwitchController ::Response>) { });
+
   RCLCPP_DEBUG(
     get_logger(), "full scale: %.1f", full_scale);
   RCLCPP_DEBUG(
