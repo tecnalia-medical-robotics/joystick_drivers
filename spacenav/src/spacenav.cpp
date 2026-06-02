@@ -162,7 +162,7 @@ Spacenav::Spacenav(const rclcpp::NodeOptions & options)
   service_switch_controller = this->create_service<controller_manager_msgs::srv::SwitchController>(
     "spacenav/switch_controller",
     [](std::shared_ptr<controller_manager_msgs::srv::SwitchController ::Request>,
-       std::shared_ptr<controller_manager_msgs::srv::SwitchController ::Response>) { });
+       std::shared_ptr<controller_manager_msgs::srv::SwitchController ::Response> res) { res->ok = true; });
 
   RCLCPP_DEBUG(
     get_logger(), "full scale: %.1f", full_scale);
