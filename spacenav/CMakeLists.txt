@@ -21,6 +21,7 @@ find_package(rclcpp REQUIRED)
 find_package(rclcpp_components REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(SPNAV REQUIRED)
+find_package(std_msgs REQUIRED)
 find_package(tf2_eigen REQUIRED)
 
 add_library(spacenav
@@ -40,6 +41,7 @@ target_link_libraries(spacenav PUBLIC
   rclcpp::rclcpp
   ${sensor_msgs_TARGETS}
   spnav
+  ${std_msgs_TARGETS}
   tf2_eigen::tf2_eigen
 )
 

@@ -151,6 +151,9 @@ Spacenav::Spacenav(const rclcpp::NodeOptions & options)
   publisher_joy =
     this->create_publisher<sensor_msgs::msg::Joy>("spacenav/joy", 10);
 
+  publisher_left_button = this->create_publisher<std_msgs::msg::Bool>("spacenav/left_button", 10);
+  publisher_right_button = this->create_publisher<std_msgs::msg::Bool>("spacenav/right_button", 10);
+
   timer_ =
     this->create_wall_timer(1ms, std::bind(&Spacenav::poll_spacenav, this));
 
@@ -366,6 +369,14 @@ void Spacenav::poll_spacenav()
       msg_joystick->axes[5] = normed_wz;
       msg_joystick->buttons = joystick_buttons;
       publisher_joy->publish(std::move(msg_joystick));
+
+      std_msgs::msg::Bool left_button_msg;
+      left_button_msg.data = joystick_buttons.at(0);
+      publisher_left_button->publish(left_button_msg);
+
+      std_msgs::msg::Bool right_button_msg;
+      right_button_msg.data = joystick_buttons.at(1);
+      publisher_right_button->publish(right_button_msg);
     }
   }
 }

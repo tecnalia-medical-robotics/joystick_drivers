@@ -42,8 +42,12 @@
 #include <geometry_msgs/msg/vector3.hpp>
 #include <haptic_interfaces/srv/set_initial_output_pose.hpp>
 #include <sensor_msgs/msg/joy.hpp>
+#include <std_msgs/msg/bool.hpp>
 
 #include "spnav.h" // NOLINT
+// Avoid Xlib.h-related macros polluting instances of std_msgs::msg::Bool
+// https://gitlab.freedesktop.org/xorg/lib/libx11/-/blob/1b169059efaf9d52f31bf5f25a3f9eece2c2e955/include/X11/Xlib.h#L78
+#undef Bool
 
 namespace spacenav
 {
@@ -76,6 +80,10 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr publisher_pose;
 
   rclcpp::Publisher<sensor_msgs::msg::Joy>::SharedPtr publisher_joy;
+
+  rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr publisher_left_button;
+
+  rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr publisher_right_button;
 
   rclcpp::Service<haptic_interfaces::srv::SetInitialOutputPose>::SharedPtr service_set_initial_output_pose;
 
